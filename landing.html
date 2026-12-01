@@ -360,6 +360,10 @@ if(!mods||!mods.length){box.innerHTML='<div class="muted">Grade curricular a con
 box.innerHTML=mods.map(function(m,i){return '<details'+(i===0?' open':'')+'><summary>'+esc(m.t)+'</summary><ul class="topicos">'+(m.top||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul></details>';}).join("");
 }
 
+/* Link para EMPRESAS: landing.html?tipo=empresas  → mostra a conta da Zavene. Sem o parâmetro (particulares) nada muda. */
+var EMPRESAS=/^empresas?$/i.test(new URLSearchParams(location.search).get("tipo")||"");
+var BANCO_EMPRESAS={nome:"",iban:"AO06 0055 0000 1435 1225 1017 3",titular:"Zavene - Comércio & Serviços, Lda.",ref:""};
+function bancoAtivo(){return EMPRESAS?BANCO_EMPRESAS:(CFG.banco||{});}
 function render(){
 document.getElementById("h_sub").textContent="Preenche os teus dados e escolhe, no formulário abaixo, a formação, a modalidade e o período que preferires.";
 var stk=document.getElementById("s_tiktok");if(stk)stk.textContent=CFG.tiktok||DEF.tiktok;
@@ -377,8 +381,8 @@ const cs=cursosParaModalidade(online0);
 document.getElementById("i_curso").innerHTML='<option value=""'+(CURSO_SEL?"":" selected")+'>Selecciona a formação…</option>'+cs.map(function(c){return "<option"+(CURSO_SEL&&_matchCurso(c,CURSO_SEL)?" selected":"")+">"+esc(c)+"</option>";}).join("");
 cursoChg();
 modChg();
-const b=CFG.banco||{};const bx=document.getElementById("bankbox");
-if(bx){if(b.iban||b.nome||b.titular){bx.style.display="block";bx.innerHTML='<div class="bankbox"><div class="bt">Dados para pagamento</div>'+(b.nome?'<div><b>Banco:</b> '+esc(b.nome)+'</div>':'')+(b.iban?'<div><b>Nº de conta / IBAN:</b> '+esc(b.iban)+'</div>':'')+(b.titular?'<div><b>Titular:</b> '+esc(b.titular)+'</div>':'')+(b.iban?'<button type="button" class="copybtn" onclick="copiarIbanL(this)">Copiar IBAN</button><div class="copiado"></div>':'')+'</div>';}else{bx.style.display="none";bx.innerHTML="";}}
+const b=bancoAtivo();const bx=document.getElementById("bankbox");
+if(bx){if(b.iban||b.nome||b.titular){bx.style.display="block";bx.innerHTML='<div class="bankbox"><div class="bt">Dados para pagamento'+(EMPRESAS?' — empresas':'')+'</div>'+(b.nome?'<div><b>Banco:</b> '+esc(b.nome)+'</div>':'')+(b.iban?'<div><b>Nº de conta / IBAN:</b> '+esc(b.iban)+'</div>':'')+(b.titular?'<div><b>Titular:</b> '+esc(b.titular)+'</div>':'')+(b.iban?'<button type="button" class="copybtn" onclick="copiarIbanL(this)">Copiar IBAN</button><div class="copiado"></div>':'')+'</div>';}else{bx.style.display="none";bx.innerHTML="";}}
 document.getElementById("f_local").textContent=CFG.local||DEF.local;
 document.getElementById("f_tel").textContent=CFG.tel||DEF.tel;
 document.getElementById("wa_link").href=waLink("Olá! Acabei de me inscrever e envio o comprovativo de pagamento.");
@@ -419,7 +423,7 @@ boot();
 
 /* Copia o IBAN sem espaços (o banco aceita-o colado directamente). */
 function copiarIbanL(btn){
- var txt=String((CFG.banco&&CFG.banco.iban)||"").replace(/\s/g,"");if(!txt)return;
+ var txt=String(bancoAtivo().iban||"").replace(/\s/g,"");if(!txt)return;
  function feito(){btn.textContent="IBAN copiado ✓";var s=btn.nextElementSibling;if(s)s.textContent="Copiado, sem espaços: "+txt;setTimeout(function(){btn.textContent="Copiar IBAN";},2000);}
  try{navigator.clipboard.writeText(txt).then(feito,function(){window.prompt("Copia o IBAN:",txt);});}catch(e){window.prompt("Copia o IBAN:",txt);}
 }
