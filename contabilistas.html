@@ -232,7 +232,7 @@ function bankHtml(tipo,comTitulo){
  (c.iban?'<button type="button" class="copybtn" onclick="copiarIban(\''+tipo+'\',this)">Copiar IBAN</button><div class="copiado"></div>':'')+'</div>';
 }
 function copiarIban(tipo,btn){
- var c=(CONFIG.contas||{})[tipo]||{};var txt=(c.iban||"").replace(/\s/g,"");
+ var c=(CONFIG.contas||{})[tipo]||{};var txt=(c.iban||"").replace(/\s/g,"").replace(/^AO06/i,"");
  function feito(){btn.textContent="IBAN copiado ✓";var s=btn.nextElementSibling;if(s)s.textContent="Copiado, sem espaços: "+txt;setTimeout(function(){btn.textContent="Copiar IBAN";},2000);}
  try{navigator.clipboard.writeText(txt).then(feito,function(){window.prompt("Copia o IBAN:",txt);});}catch(e){window.prompt("Copia o IBAN:",txt);}
 }

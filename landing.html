@@ -360,8 +360,8 @@ if(!mods||!mods.length){box.innerHTML='<div class="muted">Grade curricular a con
 box.innerHTML=mods.map(function(m,i){return '<details'+(i===0?' open':'')+'><summary>'+esc(m.t)+'</summary><ul class="topicos">'+(m.top||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul></details>';}).join("");
 }
 
-/* Link para EMPRESAS: landing.html?tipo=empresas  → mostra a conta da Zavene. Sem o parâmetro (particulares) nada muda. */
-var EMPRESAS=/^empresas?$/i.test(new URLSearchParams(location.search).get("tipo")||"");
+/* Link para EMPRESAS: landing.html?empresas  → mostra a conta da Zavene. Sem o parâmetro (particulares) nada muda. */
+var _q=new URLSearchParams(location.search),EMPRESAS=_q.has("empresas")||_q.has("e")||/^empresas?$/i.test(_q.get("tipo")||"");   /* landing.html?empresas (ou /empresas) */
 var BANCO_EMPRESAS={nome:"",iban:"AO06 0055 0000 1435 1225 1017 3",titular:"Zavene - Comércio & Serviços, Lda.",ref:""};
 function bancoAtivo(){return EMPRESAS?BANCO_EMPRESAS:(CFG.banco||{});}
 function render(){
@@ -423,7 +423,7 @@ boot();
 
 /* Copia o IBAN sem espaços (o banco aceita-o colado directamente). */
 function copiarIbanL(btn){
- var txt=String(bancoAtivo().iban||"").replace(/\s/g,"");if(!txt)return;
+ var txt=String(bancoAtivo().iban||"").replace(/\s/g,"").replace(/^AO06/i,"");if(!txt)return;
  function feito(){btn.textContent="IBAN copiado ✓";var s=btn.nextElementSibling;if(s)s.textContent="Copiado, sem espaços: "+txt;setTimeout(function(){btn.textContent="Copiar IBAN";},2000);}
  try{navigator.clipboard.writeText(txt).then(feito,function(){window.prompt("Copia o IBAN:",txt);});}catch(e){window.prompt("Copia o IBAN:",txt);}
 }
