@@ -87,10 +87,10 @@ footer{color:var(--grey);font-size:13px;text-align:center;padding:26px 0}
 </div></header>
 
 <section class="entrada" id="entrada"><div class="ecol"><div class="ecard">
-  <span class="tag" id="e_tag">1.ª edição · Presencial</span>
+  <span class="tag" id="e_tag">2.ª edição · Presencial</span>
   <h1>Excel para Contabilistas</h1>
-  <p class="sub">Relatórios, reconciliação bancária, SAF-T (AO), IVA e casos reais de contabilidade.</p>
-  <ul><li>5 sábados, 25h de formação prática</li><li>Só 20 lugares — turma personalizada</li><li>Power Query, Tabelas Dinâmicas e Dashboards</li><li>Certificado de conclusão</li></ul>
+  <p class="sub">Relatórios, reconciliação bancária, validação de informações contabilísticas, IVA e casos reais de contabilidade.</p>
+  <ul><li>5 sábados, 25h de formação prática</li><li>Só 20 lugares — turma personalizada</li><li>Power Query, Tabelas Dinâmicas e Relatórios</li><li>Certificado de conclusão</li></ul>
   <div class="einfo" id="e_info"></div>
   <button class="ebtn nivel" onclick="abrirQuiz()">📊 Ver o meu nível de Excel e contabilidade →</button>
   <a class="ebtn equipa" id="e_wa" href="#" target="_blank" rel="noopener" onclick="bumpStat('e')"><svg width="22" height="22" viewBox="0 0 24 24" fill="#25D366" style="flex:none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>Falar com a equipa<br><small style="font-weight:600;font-size:12px">Tira dúvidas no WhatsApp</small></span></a>
@@ -140,7 +140,7 @@ footer{color:var(--grey);font-size:13px;text-align:center;padding:26px 0}
   <div class="card hide" id="formcard">
     <div class="eyebrow">Último passo</div>
     <h2 style="color:var(--navy);margin:6px 0 4px">Para onde enviamos o teu resultado?</h2>
-    <p class="muted">Deixa o teu nome e WhatsApp — mostramos já o teu nível e falamos contigo sobre a 1.ª edição.</p>
+    <p class="muted">Deixa o teu nome e WhatsApp — mostramos já o teu nível e falamos contigo sobre a 2.ª edição.</p>
     <label class="f">Nome *</label><input id="q_nome" placeholder="O teu nome">
     <label class="f">WhatsApp *</label><input id="q_tel" placeholder="9XX XXX XXX" inputmode="tel">
     <label class="f">E-mail (opcional)</label><input id="q_email" type="email" placeholder="oteu@email.com">
@@ -162,24 +162,24 @@ footer{color:var(--grey);font-size:13px;text-align:center;padding:26px 0}
 /* ============ CONFIGURAÇÃO — altera só aqui ============ */
 const CFG={
  curso:"Excel para Contabilistas",
- edicaoCurta:"1.ª edição · Presencial",
- edicaoTxt:"1.ª edição · inscrições até 2 de Novembro",   /* texto pequeno no topo da página */
+ edicaoCurta:"2.ª edição · Presencial",
+ edicaoTxt:"2.ª edição · inscrições até 10 de Janeiro",   /* texto pequeno no topo da página */
  preco:"100.000 Kz",
  precoNota:"Pagamento em até 2 prestações",
- datas:"5 Sábados · 7 Nov — 5 Dez 2026",
+ datas:"5 Sábados · 6 Fev — 6 Mar 2027",
  horario:"08h30–13h30 · 25h de formação",
  vagas:"20 lugares · formação personalizada",
  local:"Morro Bento — Galeria dos Pães, junto ao Imetro",
  whatsapp:"244939845313",
  landing:"https://painel.knowledgeangola.ao/landing.html",    /* ficha de inscrição; recebe ?curso= automaticamente */
- urgencia:"⏳ Só 20 lugares e inscrições até 2 de Novembro — para garantirmos acompanhamento próximo a cada contabilista. Fala connosco hoje, antes de fecharem."
+ urgencia:"⏳ Só 20 lugares e inscrições até 10 de Janeiro — para garantirmos acompanhamento próximo a cada contabilista. Fala connosco hoje, antes de fecharem."
 };
 /* ======================================================== */
 const FB_CONFIG={apiKey:"AIzaSyBBgqJJ1SsbpxXVJBiypRMntNjSywrgGtg",authDomain:"knowledge-angola.firebaseapp.com",databaseURL:"https://knowledge-angola-default-rtdb.firebaseio.com",projectId:"knowledge-angola",storageBucket:"knowledge-angola.firebasestorage.app",messagingSenderId:"1060751471100",appId:"1:1060751471100:web:1b416c95cd040265da4279"};
 let _db=null;try{firebase.initializeApp(FB_CONFIG);_db=firebase.database();}catch(e){}
 let WA=CFG.whatsapp,LAND=CFG.landing;
 function waLink(txt){return "https://wa.me/"+WA+"?text="+encodeURIComponent(txt);}
-function pintarEntrada(){document.getElementById("e_wa").href=waLink("Olá! Vi o curso Excel para Contabilistas (1.ª edição) e quero falar com a equipa.");}
+function pintarEntrada(){document.getElementById("e_wa").href=waLink("Olá! Vi o curso Excel para Contabilistas (2.ª edição) e quero falar com a equipa.");}
 document.getElementById("e_tag").textContent=CFG.edicaoCurta;
 document.getElementById("e_info").innerHTML="📅 <b>"+CFG.datas+"</b><br>🕗 "+CFG.horario+"<br>📍 "+CFG.local+"<br>💰 <b>"+CFG.preco+"</b> · "+CFG.precoNota;
 pintarEntrada();
@@ -265,14 +265,14 @@ function mostrar(nome,tel,email,p,niv,nc,ne,falhou){
  var pct=Math.round(p/(maxPontos()||1)*100);
  var planos={
   "Iniciante":{cor:"#C0392B",txt:"Estás a começar — e não há problema nenhum nisso. Com as bases certas, em poucas semanas passas a fazer no Excel o que hoje te parece demorado.",lista:["Fórmulas e Tabelas Dinâmicas aplicadas à contabilidade","Reconciliação bancária e IVA em Excel","Relatórios que te dão confiança para fechar o mês"]},
-  "Intermédio":{cor:"#BF9000",txt:"Já te desenrascas! Falta o salto que separa quem “faz” de quem fecha o mês em minutos: PROCV/PROCX, tabelas dinâmicas e modelos prontos a reutilizar.",lista:["Reconciliação bancária em minutos","Power Query e Tabelas Dinâmicas para balancetes","Análise de SAF-T (AO), IVA e mapas de impostos"]},
-  "Avançado":{cor:"#1E7B45",txt:"Muito bom! Já tens uma base forte. O próximo nível é automatizar o que repetes todos os meses e apresentar análises que a direcção valoriza.",lista:["Power Query: automatizar o que repetes todos os meses","Análise de SAF-T (AO) e mapas de impostos","Relatórios e Dashboards para a direcção"]}
+  "Intermédio":{cor:"#BF9000",txt:"Já te desenrascas! Falta o salto que separa quem “faz” de quem fecha o mês em minutos: PROCV/PROCX, tabelas dinâmicas e modelos prontos a reutilizar.",lista:["Reconciliação bancária em minutos","Power Query e Tabelas Dinâmicas para balancetes","Validação de informações contabilísticas, IVA e mapas de impostos"]},
+  "Avançado":{cor:"#1E7B45",txt:"Muito bom! Já tens uma base forte. O próximo nível é automatizar o que repetes todos os meses e apresentar análises que a direcção valoriza.",lista:["Power Query: automatizar o que repetes todos os meses","Validação de informações contabilísticas e mapas de impostos","Relatórios e Dashboards para a direcção"]}
  };
  var pl=planos[niv];
  var dica=nc>=ne+2?"Dominas a contabilidade mais do que o Excel — o Excel é o teu gargalo, e é exactamente isso que este curso resolve."
   :(ne>=nc+2?"Já sabes mexer no Excel, mas falta aplicá-lo à contabilidade — é o foco deste curso."
   :"Os teus dois níveis estão próximos — o curso une os dois para ganhares velocidade no teu dia-a-dia.");
- var msg="Olá, sou "+nome+". Fiz o teste de Excel para Contabilistas: contabilidade "+nc+"/5, Excel "+ne+"/5, nível "+niv+". Quero garantir a minha vaga na 1.ª edição de Excel para Contabilistas."+(falhou?(" (Contacto: "+tel+(email?" · "+email:"")+")"):"");
+ var msg="Olá, sou "+nome+". Fiz o teste de Excel para Contabilistas: contabilidade "+nc+"/5, Excel "+ne+"/5, nível "+niv+". Quero garantir a minha vaga na 2.ª edição de Excel para Contabilistas."+(falhou?(" (Contacto: "+tel+(email?" · "+email:"")+")"):"");
  var wa="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
  var land=LAND+(LAND.indexOf("?")>=0?"&":"?")+"curso="+encodeURIComponent(CFG.curso);
  if(falhou){try{window.open(wa,"_blank");}catch(e){}}
@@ -283,12 +283,12 @@ function mostrar(nome,tel,email,p,niv,nc,ne,falhou){
   '<div class="res-lvl" style="color:'+pl.cor+'">Nível: '+niv+'</div>'+
   '<div class="duo"><div><b>'+nc+'/5</b>Contabilidade</div><div><b>'+ne+'/5</b>Excel</div></div>'+
   '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
-  '<p>'+pl.txt+'</p><p style="font-weight:600;color:var(--navy)">'+dica+'</p>'+(ne<=1?'<p class="muted">O curso pede Excel básico. Fala connosco no WhatsApp — dizemos-te como chegares preparado(a) à 1.ª edição.</p>':'')+
+  '<p>'+pl.txt+'</p><p style="font-weight:600;color:var(--navy)">'+dica+'</p>'+(ne<=1?'<p class="muted">O curso pede Excel básico. Fala connosco no WhatsApp — dizemos-te como chegares preparado(a) à 2.ª edição.</p>':'')+
   '<div style="font-weight:700;color:var(--navy);margin-top:6px">Com o curso Excel para Contabilistas vais:</div>'+
   '<ul class="chk">'+pl.lista.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul>'+
   '<div style="background:#fbe9e7;border:1px solid #f0b8ad;border-left:3px solid #C0392B;border-radius:8px;padding:12px 14px;margin:8px 0 14px;font-size:14px;color:#a3311f;font-weight:600">'+esc(CFG.urgencia)+'</div>'+
   '<a class="btn btn-wa" href="'+wa+'" target="_blank" rel="noopener" onclick="bumpStat(\'w\')">💬 Falar no WhatsApp e garantir vaga</a>'+
-  '<a class="btn btn-navy" style="margin-top:10px" href="'+esc(land)+'" target="_blank" rel="noopener" onclick="bumpStat(\'l\')">Inscrever-me na 1.ª edição →</a>';
+  '<a class="btn btn-navy" style="margin-top:10px" href="'+esc(land)+'" target="_blank" rel="noopener" onclick="bumpStat(\'l\')">Inscrever-me na 2.ª edição →</a>';
  rc.scrollIntoView({behavior:"smooth"});
 }
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];});}
