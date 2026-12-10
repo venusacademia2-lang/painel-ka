@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Excel para Contabilistas — Knowledge Angola</title>
-<meta name="description" content="Excel para Contabilistas, 1.ª edição: Power Query, SAF-T (AO), reconciliação bancária, IVA, tabelas dinâmicas e dashboards. 5 sábados, 20 vagas. Inscreve-te.">
+<meta name="description" content="Excel para Contabilistas, 2.ª edição: Power Query, validação de informações contabilísticas, reconciliação bancária, IVA, tabelas dinâmicas e relatórios. 5 sábados, 20 vagas. Inscreve-te.">
 <style>
 :root{--azul:#1F3864;--azul2:#2E5496;--dour:#BF9000;--txt:#1a2233;--grey:#535353;--line:#e1e1e1;--soft:#F5F7F8}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -160,23 +160,23 @@ Preferes falar já connosco? <a class="wa-btn" id="wa_link" target="_blank">Envi
    ============================================================ */
 const CONFIG={
 curso:"Excel para Contabilistas",
-edicao:"1.ª Edição",
+edicao:"2.ª Edição",
 descricao:"Elaboração de relatórios, construção de fórmulas, reconciliação de informações, mapa de impostos e casos reais de contabilidade.",
-topicos:["Power Query","Análise de SAF-T (AO)","Reconciliação Bancária","IVA","Tabelas Dinâmicas","Relatórios e Dashboards"],
+topicos:["Power Query","Validação de informações contabilísticas","Reconciliação Bancária","IVA","Tabelas Dinâmicas","Relatórios"],
 datas:"5 Sábados",
-datasDetalhe:"7 Nov — 5 Dez 2026",
+datasDetalhe:"6 Fev — 6 Mar 2027",
 horario:"08h30–13h30",
 horasTotal:"25h de formação",
 vagas:"20 Lugares",
 vagasDetalhe:"Formação personalizada",
 perfil:"Excel básico",
 perfilDetalhe:"+ domínio de contabilidade",
-observacao:"Embora a formação decorra, por norma, no período da manhã (08h30 às 13h30), nos dois primeiros sábados — 7 e 14 de Novembro — as sessões realizam-se excepcionalmente no período da tarde, das 14h00 às 18h30.",
+observacao:"",
 local:"Morro Bento",
 localDetalhe:"Galeria dos Pães, junto ao Imetro",
 preco:100000,
 facilidade:"Possibilidade de pagamento em até 2 prestações",
-prazoInscricao:"",             /* vazio = inscrições sempre abertas. Só fecham se colocares aqui uma data (AAAA-MM-DD) */
+prazoInscricao:"2027-01-10",             /* vazio = inscrições sempre abertas. Só fecham se colocares aqui uma data (AAAA-MM-DD) */
 whatsapp:"244939845313",
 telefone:"+(244) 939 845 313",
 localRodape:"Morro Bento, junto ao IMETRO — Rua: Galeria dos Pães, Luanda",
@@ -320,7 +320,7 @@ function enviar(){
  }
  const grupo="G"+Date.now().toString(36);
  const quando=new Date().toISOString();
- const comum={quando:quando,temComputador:pcEl?pcEl.value:"",curso:CONFIG.curso,modalidade:"Presencial",periodo:"Sábados",horario:CONFIG.horario,turma:"",edicao:"1",formaPagamento:val("i_pag"),tipoInscricao:tipo,empresa:(corp?val("i_empresa"):""),nif:(corp?val("i_nif"):""),empresaLocal:(corp?val("i_empresa_local"):""),expectativas:val("i_exp"),dificuldades:val("i_dif"),fonte:FONTE_TRAFEGO,origem:"Landing-Contabilistas",estado:"Nova"};
+ const comum={quando:quando,temComputador:pcEl?pcEl.value:"",curso:CONFIG.curso,modalidade:"Presencial",periodo:"Sábados",horario:CONFIG.horario,turma:"",edicao:"2",formaPagamento:val("i_pag"),tipoInscricao:tipo,empresa:(corp?val("i_empresa"):""),nif:(corp?val("i_nif"):""),empresaLocal:(corp?val("i_empresa_local"):""),expectativas:val("i_exp"),dificuldades:val("i_dif"),fonte:FONTE_TRAFEGO,origem:"Landing-Contabilistas",estado:"Nova"};
  /* Um registo por participante (para as vagas e os inscritos baterem certo no painel).
     O valor pago e o comprovativo ficam só no 1.º registo do grupo. */
  const recs=parts.map(function(p,i){return Object.assign({},comum,{tipo:(COMP_B64?"Pagamento":"Interesse"),nome:p.nome,tel:p.tel,email:p.email,bi:p.bi,nascimento:p.nascimento,valorPago:(i===0?numVal("i_valor"):0),comprovativo:(i===0?(COMP_B64||""):""),viaWhatsapp:!COMP_B64,grupo:(corp?grupo:""),participanteNum:i+1,totalParticipantes:parts.length});});
