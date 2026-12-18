@@ -7550,21 +7550,6 @@ function apagarCompLog(idx){if(!(role==="admin"||podeEditar())){toast("Sem permi
 function _printClone(elId){var origem=document.getElementById(elId);if(!origem)return null;
  var antigo=document.getElementById("printTarget");if(antigo&&antigo.parentNode)antigo.parentNode.removeChild(antigo);
  var clone=origem.cloneNode(true);clone.removeAttribute("id");clone.id="printTarget";document.body.appendChild(clone);return clone;}
-/* L151: o PDF do comprovativo passa a ser impresso num <iframe> escondido que contém SÓ o documento
-   (com o seu próprio CSS de impressão A4). Assim não depende do estado do painel (modais, avisos,
-   barras, alturas) e sai sempre numa página só, com o título certo no nome do ficheiro. */
-function _printDocHTML(elId,titulo){var o=document.getElementById(elId);if(!o)return"";
- return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(titulo)+'</title><style>:root{--azul:#1F3864;--azul2:#2E5496;--dour:#BF9000;--linha:#E2E6EE;--txt:#1a2233}@page{size:A4;margin:0}html,body{margin:0;padding:0;background:#fff;color:#222;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}#d{padding:8mm 13mm;font-size:11.5px;line-height:1.35}#d>div{max-width:none!important;margin:0!important;padding:0!important;border:none!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;font-size:11.5px!important;line-height:1.35!important}.det{margin-top:8px!important;padding-top:7px!important}h2{margin:8px 0 3px!important;font-size:14px!important}p{margin:3px 0!important}img{max-height:58px}img[style*="84px"]{max-height:none}#d>div{page-break-inside:avoid}</style></head><body><div id="d">'+o.outerHTML+'</div></body></html>';}
-function _printIframe(elId,titulo,onDone){var html=_printDocHTML(elId,titulo);if(!html)return false;
- var antigo=document.getElementById("printFrame");if(antigo&&antigo.parentNode)antigo.parentNode.removeChild(antigo);
- var fr=document.createElement("iframe");fr.id="printFrame";fr.setAttribute("aria-hidden","true");fr.style.cssText="position:fixed;left:-10000px;top:0;width:210mm;height:297mm;border:0";
- document.body.appendChild(fr);var w=fr.contentWindow,d=w.document;d.open();d.write(html);d.close();
- var feito=false;function limpar(){if(feito)return;feito=true;try{if(fr.parentNode)fr.parentNode.removeChild(fr);}catch(e){}if(onDone)onDone();}
- function imprimir(){try{w.focus();w.addEventListener("afterprint",limpar,{once:true});w.print();}catch(e){limpar();return;}setTimeout(limpar,60000);}
- var imgs=[].slice.call(d.images||[]).filter(function(im){return !im.complete;});
- if(!imgs.length)setTimeout(imprimir,50);
- else{var n=imgs.length,ok=false;var go=function(){if(ok)return;ok=true;imprimir();};imgs.forEach(function(im){var f=function(){if(--n<=0)go();};im.addEventListener("load",f);im.addEventListener("error",f);});setTimeout(go,3000);}
- return true;}
 function _printCleanup(){var alvo=document.getElementById("printTarget");if(alvo&&alvo.parentNode)alvo.parentNode.removeChild(alvo);}
 function printComp(){var cod=val("cp_cod");var alvo=null;
  if(cod&&String(cod).slice(0,4)==="ON::"){var o=data.online[+String(cod).slice(4)]||{};alvo={cod:cod,nome:o.nome||"",tel:o.contacto||""};}
@@ -7573,21 +7558,17 @@ function printComp(){var cod=val("cp_cod");var alvo=null;
  if(alvo&&alvo.cod){if(!data.compsLog)data.compsLog=[];data.compsLog.unshift({cod:alvo.cod,nome:alvo.nome,tel:alvo.tel||"",quando:new Date().toISOString(),por:(currentUser&&currentUser.nome)||role});}
  /* L151: a gravação do histórico fica para DEPOIS da impressão — gravar o painel inteiro (JSON enorme)
     ao mesmo tempo que o navegador prepara o PDF bloqueava a janela ("A gravar…" e PDF em branco). */
- var _gravado=false;var _gravarDepois=function(){if(_gravado)return;_gravado=true;if(alvo&&alvo.cod){setTimeout(function(){persist();},400);}};
+ var _gravado=false;var _resave=false;
+ /* se havia uma gravação agendada, cancela-a agora (o JSON enorme bloqueia o telemóvel) e refaz-se depois */
+ try{if(typeof _saveT!=="undefined"&&_saveT){clearTimeout(_saveT);_saveT=null;_resave=true;}}catch(e){}
+ var _gravarDepois=function(){if(_gravado)return;_gravado=true;if(_resave||(alvo&&alvo.cod)){setTimeout(function(){persist();},800);}};
  var tit="Comprovativo - "+(nomeCurto((alvo&&alvo.nome)||"")||"aluno");
- /* Impressão sempre na própria janela (sem popup) — o CSS @media print já isola só #printTarget.
-    Um popup (window.open) é bloqueado em muitos telemóveis, ou o título dele não chega a ser
-    usado pelo sistema ao "Guardar como PDF"; por isso deixou de se usar essa via, que era
-    a causa do nome do ficheiro sair errado. */
  var _t=document.title;document.title=tit;
- var _ok=false;try{_ok=_printIframe("compdoc",tit,function(){document.title=_t;_gravarDepois();});}catch(e){_ok=false;}
- if(_ok)return;
- /* plano B: método anterior (clone no próprio painel) */
  _printClone("compdoc");var _restored=false;
  var _restore=function(){if(_restored)return;_restored=true;document.title=_t;_printCleanup();_gravarDepois();};
  window.addEventListener("afterprint",_restore,{once:true});
  window.print();
- setTimeout(_restore,15000);}
+ setTimeout(_restore,20000);}
 function waComp(){const f=data.formandos.find(x=>x.cod===val("cp_cod"))||{};const assina=(data.comp&&data.comp.director)||"Knowledge Angola";
  const txt="Ilustre "+nomeCurto(f.nome)+",\n\nNo seguimento dos contactos mantidos e tendo em vista a formação que se aproxima, enviamos em anexo o comprovativo de inscrição, onde poderá consultar todos os detalhes, bem como a localização da formação Excel: do Básico ao Avançado.\n\nEstamos muito satisfeitos por contar com a sua participação e tudo faremos para lhe proporcionar uma formação que corresponda às suas expectativas.\n\nCaso tenha alguma questão, não hesite em contactar-nos.\n\nCom os melhores cumprimentos,\n"+assina;
  const d=(f.tel||"").replace(/\D/g,"");const num=d?(d.startsWith("244")?d:"244"+d):"";
