@@ -345,7 +345,8 @@ function enviar(){
  function resumoWA(falhou){
   var l=[(falhou?"⚠️ FALHA AO GRAVAR — registar à mão":"Nova inscrição")+" — "+nome];
   l.push("Formação: "+CONFIG.curso+" ("+CONFIG.edicao+") — Inscrição "+tipo);
-  if(rec.empresa){l.push("Empresa: "+rec.empresa+" · NIF: "+rec.nif);l.push("Localização: "+rec.empresaLocal);l.push("Participantes: "+parts.length);}
+  if(rec.empresa||rec.nif||rec.empresaLocal){l.push("Empresa: "+(rec.empresa||"—")+" · NIF: "+(rec.nif||"—"));l.push("Localização: "+(rec.empresaLocal||"—"));}
+  if(corp)l.push("Participantes: "+parts.length);
   parts.forEach(function(p,i){l.push((corp?("Participante "+(i+1)+": "+p.nome+" · "):"")+"Contacto: "+p.tel+(p.email?" · E-mail: "+p.email:""));});
   if(rec.bi)l.push("BI: "+rec.bi);
   if(rec.nascimento)l.push("Nascimento: "+rec.nascimento);
