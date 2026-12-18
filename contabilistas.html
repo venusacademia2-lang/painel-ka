@@ -69,6 +69,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul);bo
 .tipo input:checked+span{border-color:var(--azul);background:#eef2fa;color:var(--azul);box-shadow:0 0 0 3px rgba(31,56,100,.12)}
 .addbtn{width:100%;margin-top:14px;background:#fff;border:1.5px dashed var(--azul);color:var(--azul);font-weight:800;font-size:14px;border-radius:10px;padding:12px;cursor:pointer}
 .addbtn:hover{background:#eef2fa}
+.empdet{margin-top:14px;border:1.5px dashed var(--azul);border-radius:10px;background:#fff;padding:0 14px 14px}
+.empdet>summary{cursor:pointer;list-style:none;font-weight:800;font-size:14px;color:var(--azul);padding:13px 0;display:flex;align-items:center;gap:6px}
+.empdet>summary::-webkit-details-marker{display:none}
+.empdet>summary::after{content:"+";margin-left:auto;font-size:20px;line-height:1}
+.empdet[open]>summary::after{content:"–"}
+.empdet[open]{border-style:solid}
 .partbox{margin-top:16px;padding:4px 16px 16px;border:1px solid var(--line);border-left:3px solid var(--dour);border-radius:10px;background:var(--soft)}
 .parthead{display:flex;align-items:center;justify-content:space-between;margin-top:12px;color:var(--azul)}
 .rembtn{background:#fff;border:1.5px solid #e1b4b0;color:#a3382e;font-weight:800;border-radius:8px;width:32px;height:32px;cursor:pointer;line-height:1}
@@ -108,9 +114,11 @@ footer b{color:#fff}
 <div id="bankbox"></div>
 
 <div id="corpwrap" style="display:none">
-<label>Nome da Empresa *</label><input id="i_empresa" placeholder="Nome da empresa">
-<label>NIF da Empresa *</label><input id="i_nif" placeholder="Número de contribuinte">
-<label>Localização da Empresa *</label><input id="i_empresa_local" placeholder="Endereço: bairro, município, Luanda">
+<details id="corpdet" class="empdet"><summary>🏢 Registar dados da empresa <span style="font-weight:500">(opcional)</span></summary>
+<label>Nome da Empresa</label><input id="i_empresa" placeholder="Nome da empresa">
+<label>NIF da Empresa</label><input id="i_nif" placeholder="Número de contribuinte">
+<label>Localização da Empresa</label><input id="i_empresa_local" placeholder="Endereço: bairro, município, Luanda">
+</details>
 </div>
 
 <label id="l_nome">Nome Completo do Participante *</label><input id="i_nome" placeholder="O teu nome">
@@ -315,8 +323,7 @@ function enviar(){
  const tipo=tipoSel();
  const nome=val("i_nome"),tel=val("i_tel");
  if(!nome||!tel){alert("Falta o nome e o WhatsApp.");return;}
- if(tipo==="Corporativa"&&(!val("i_empresa")||!val("i_nif")||!val("i_empresa_local"))){alert("Na inscrição corporativa, indica o nome, o NIF e a localização da empresa.");return;}
- const pcEl=document.querySelector('input[name="i_pc"]:checked');
+  const pcEl=document.querySelector('input[name="i_pc"]:checked');
  const corp=(tipo==="Corporativa");
  const parts=[{nome:nome,tel:tel,email:val("i_email"),bi:val("i_bi"),nascimento:val("i_nasc")}];
  if(corp){
