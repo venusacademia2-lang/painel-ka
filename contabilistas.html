@@ -285,6 +285,15 @@ function render(){
  document.getElementById("wa_link").href=waLink("Olá! Tenho uma questão sobre a formação "+CONFIG.curso+".");
  document.getElementById("f_wa").href=waLink();
  document.getElementById("i_valor").placeholder="ex.: "+fmtMil(CONFIG.preco);
+ /* ?tipo=empresas (ou ?empresas): mostra só a inscrição corporativa, sem a conta pessoal. É o que serve o link
+    contabilistas-empresas.html — uma só página para manter, em vez de duas cópias. */
+ (function(){if(!/(^|[?&])(tipo=empresas|empresas)(&|$)/.test(location.search))return;
+  var t=document.querySelector(".tipo");if(!t)return;
+  var lb=t.previousElementSibling;if(lb&&lb.tagName==="LABEL")lb.style.display="none";
+  var cor=t.querySelector('input[value="Corporativa"]');if(cor)cor.checked=true;t.style.display="none";
+  var b=document.createElement("div");b.style.cssText="margin:0 0 6px;padding:9px 12px;border-radius:10px;background:#eef3fb;border:1px solid #d5e0f3;color:#1F3864;font-weight:700;font-size:14px";
+  b.innerHTML='Inscrição corporativa <span style="font-weight:500">— paga pela empresa</span>';t.parentNode.insertBefore(b,t);
+  if(CONFIG&&CONFIG.contas)delete CONFIG.contas.Individual;})();
  tipoChg();
  if(!inscricoesAbertas()){
   document.getElementById("closedbox").innerHTML='<div class="closed"><b>Inscrições encerradas</b> ('+esc(fmtData(CONFIG.prazoInscricao))+'). Fala connosco pelo WhatsApp para saberes da próxima edição.</div>';

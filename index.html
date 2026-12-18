@@ -544,7 +544,20 @@ function persistFB(){if(_saveT)clearTimeout(_saveT);_estadoGravacao("A gravar…
   try{var baseD=_remotePendenteBase?JSON.parse(_remotePendenteBase):null;var remD=JSON.parse(_remotePendente);_aplicarAdicoesRemotas(baseD,remD);}catch(e){}
   _lastRemote=_remotePendente;_remotePendente=null;_remotePendenteBase=null;_remotePendenteDesde=null;
  }
- var str=JSON.stringify(data);_lastRemote=str;_fbRef.set(str).then(function(){_estadoGravacao("Gravado ✓","#1e7d34",false);try{_aplicarRemotoPendente();}catch(e){}}).catch(function(){_estadoGravacao("⚠ NÃO gravou — sem internet. Tenta de novo.","#b3261e",true);sysAlerta("Falha ao gravar na nuvem — verifica a internet e tenta de novo.");});}catch(e){_estadoGravacao("⚠ NÃO gravou — erro no sistema.","#b3261e",true);sysAlerta("Falha ao preparar a gravação dos dados.");}};if(_temImgsPorMover()){_moverImagens().then(_go,_go);}else _go();},600);}
+ var str=JSON.stringify(data);_lastRemote=str;
+ /* L153: o Firebase recusa escritas acima de 10 MB (em bytes). Antes, qualquer falha dizia "sem internet" —
+    foi assim que o limite passou despercebido. Agora mede-se o tamanho, avisa-se antes de chegar lá
+    e a mensagem de erro diz a causa verdadeira. */
+ var _bytes=str.length;try{_bytes=new TextEncoder().encode(str).length;}catch(e){}
+ var _MB=(_bytes/1048576).toFixed(1);
+ if(_bytes>10400000){_estadoGravacao("⚠ NÃO gravou — dados com "+_MB+" MB, acima do limite de 10 MB.","#b3261e",true);sysAlerta("Os dados do painel ("+_MB+" MB) passaram o limite de 10 MB do Firebase e NÃO estão a ser gravados. Avisa quem mantém o painel.");return;}
+ if(_bytes>8000000){try{sysAlerta("Atenção: os dados do painel já têm "+_MB+" MB (limite: 10 MB). Avisa quem mantém o painel antes que deixe de gravar.");}catch(e){}}
+ _fbRef.set(str).then(function(){_estadoGravacao("Gravado ✓","#1e7d34",false);try{_aplicarRemotoPendente();}catch(e){}}).catch(function(err){var _c=String((err&&(err.code||err.message))||"");var _m;
+ if(/permission/i.test(_c))_m="sem permissão — sai e entra de novo no painel.";
+ else if(/network|disconnect|unavailable|offline/i.test(_c))_m="sem internet. Tenta de novo.";
+ else _m="erro ao gravar ("+_c.slice(0,60)+").";
+ try{console.error("persistFB falhou:",err);}catch(e){}
+ _estadoGravacao("⚠ NÃO gravou — "+_m,"#b3261e",true);sysAlerta("Falha ao gravar na nuvem — "+_m);});}catch(e){_estadoGravacao("⚠ NÃO gravou — erro no sistema.","#b3261e",true);sysAlerta("Falha ao preparar a gravação dos dados.");}};if(_temImgsPorMover()){_moverImagens().then(_go,_go);}else _go();},600);}
 /* Leads captados no catálogo público (clique em "falar no WhatsApp"). O catálogo grava em publico/leadsCatalogo;
    aqui trazemos cada um para data.leads com canal="Catálogo", para dar para identificar e filtrar a origem. */
 let _catLeadsWatching=false;
