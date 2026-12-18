@@ -536,7 +536,7 @@ function _estadoGravacao(txt,cor,fixo){
  if(el._t)clearTimeout(el._t);
  if(!fixo)el._t=setTimeout(function(){el.style.opacity="0";},1800);
 }
-function persistFB(){if(_saveT)clearTimeout(_saveT);_estadoGravacao("A gravar…","#8a6200",true);_saveT=setTimeout(function(){_saveT=null;try{
+function persistFB(){if(_saveT)clearTimeout(_saveT);_estadoGravacao("A gravar…","#8a6200",true);_saveT=setTimeout(function(){_saveT=null;var _go=function(){try{
  /* L148-1: antes de escrever, se houver uma versão remota em espera (chegou enquanto um campo
     estava aberto), traz-se primeiro o que ela ACRESCENTOU — senão esta gravação, feita com os
     dados locais apenas, apagava-o da nuvem (ver nota grande junto a _remotePendente). */
@@ -544,7 +544,7 @@ function persistFB(){if(_saveT)clearTimeout(_saveT);_estadoGravacao("A gravar…
   try{var baseD=_remotePendenteBase?JSON.parse(_remotePendenteBase):null;var remD=JSON.parse(_remotePendente);_aplicarAdicoesRemotas(baseD,remD);}catch(e){}
   _lastRemote=_remotePendente;_remotePendente=null;_remotePendenteBase=null;_remotePendenteDesde=null;
  }
- var str=JSON.stringify(data);_lastRemote=str;_fbRef.set(str).then(function(){_estadoGravacao("Gravado ✓","#1e7d34",false);try{_aplicarRemotoPendente();}catch(e){}}).catch(function(){_estadoGravacao("⚠ NÃO gravou — sem internet. Tenta de novo.","#b3261e",true);sysAlerta("Falha ao gravar na nuvem — verifica a internet e tenta de novo.");});}catch(e){_estadoGravacao("⚠ NÃO gravou — erro no sistema.","#b3261e",true);sysAlerta("Falha ao preparar a gravação dos dados.");}},600);}
+ var str=JSON.stringify(data);_lastRemote=str;_fbRef.set(str).then(function(){_estadoGravacao("Gravado ✓","#1e7d34",false);try{_aplicarRemotoPendente();}catch(e){}}).catch(function(){_estadoGravacao("⚠ NÃO gravou — sem internet. Tenta de novo.","#b3261e",true);sysAlerta("Falha ao gravar na nuvem — verifica a internet e tenta de novo.");});}catch(e){_estadoGravacao("⚠ NÃO gravou — erro no sistema.","#b3261e",true);sysAlerta("Falha ao preparar a gravação dos dados.");}};if(_temImgsPorMover()){_moverImagens().then(_go,_go);}else _go();},600);}
 /* Leads captados no catálogo público (clique em "falar no WhatsApp"). O catálogo grava em publico/leadsCatalogo;
    aqui trazemos cada um para data.leads com canal="Catálogo", para dar para identificar e filtrar a origem. */
 let _catLeadsWatching=false;
@@ -4286,8 +4286,18 @@ let payPre="";
 function irPagar(cod){payPre=cod;show("pagamentos");}
 /* L142: comprovativo anexado pelo formando fica guardado em p.prestacoes[i].comprovativoImg (base64).
    Pega no mais recente que exista, para mostrar/validar na Ficha sem criar novo mecanismo de upload. */
-function ultimoComprovativoImg(p){if(!p||!Array.isArray(p.prestacoes))return"";for(var i=p.prestacoes.length-1;i>=0;i--){if(p.prestacoes[i].comprovativoImg)return p.prestacoes[i].comprovativoImg;}return"";}
-function verComprovativoCod(cod){var p=payOf(cod);var img=ultimoComprovativoImg(p);if(!img)return;_fotoAmpliada=img;render();}
+/* L152: as fotos dos comprovativos (base64, ~8,8 MB) enchiam o bloco "estado" até ao limite de 10 MB do
+   Firebase — o painel deixou de conseguir gravar ("NÃO gravou"). Agora cada foto vive no seu próprio nó
+   (comprovativos_img/<chave>) e a prestação guarda só a chave em comprovativoRef. Ao gravar, qualquer
+   foto ainda dentro do estado é movida automaticamente (só depois de confirmada a escrita). */
+var _imgExt={};
+function _imgNode(key){return firebase.database().ref("comprovativos_img/"+key);}
+function _temImgsPorMover(){return (data.pagamentos||[]).some(function(p){return (p.prestacoes||[]).some(function(x){return x&&x.comprovativoImg&&x.comprovativoImg.length>200;});});}
+function _moverImagens(){var tarefas=[];(data.pagamentos||[]).forEach(function(p){(p.prestacoes||[]).forEach(function(x,i){if(!x||!x.comprovativoImg||x.comprovativoImg.length<=200)return;var img=x.comprovativoImg;var key=String(p.cod||"x").replace(/[.#$\[\]\/]/g,"_")+"_"+i+"_"+Date.now().toString(36);tarefas.push(_imgNode(key).set(img).then(function(){_imgExt[key]=img;x.comprovativoRef=key;delete x.comprovativoImg;}));});});return Promise.all(tarefas);}
+function ultimoComprovativoImg(p){if(!p||!Array.isArray(p.prestacoes))return"";for(var i=p.prestacoes.length-1;i>=0;i--){var x=p.prestacoes[i];if(!x)continue;if(x.comprovativoImg)return x.comprovativoImg;if(x.comprovativoRef)return _imgExt[x.comprovativoRef]||("ref:"+x.comprovativoRef);}return"";}
+function verComprovativoCod(cod){var p=payOf(cod);var img=ultimoComprovativoImg(p);if(!img)return;
+ if(img.slice(0,4)==="ref:"){var key=img.slice(4);toast("A abrir o comprovativo…");try{_imgNode(key).once("value").then(function(sn){var v=sn.val();if(v){_imgExt[key]=v;_fotoAmpliada=v;render();}else toast("Foto do comprovativo não encontrada");}).catch(function(){toast("Não deu para abrir a foto — tenta de novo");});}catch(e){toast("Não deu para abrir a foto");}return;}
+ _fotoAmpliada=img;render();}
 function comprovativoFichaHTML(cod,p){var img=ultimoComprovativoImg(p);
  if(!img)return '<div style="margin-top:4px"><span class="muted">Sem comprovativo</span></div>';
  var validado=p&&p.compValidado;
